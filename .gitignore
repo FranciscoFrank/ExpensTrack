@@ -1,0 +1,10 @@
+# Remove unneccesary directories.
+/.idea
+/.github
+/.git
+
+# Remove Node.js files.
+node_modules/
+
+# Remove sensitive files.
+.htaccess

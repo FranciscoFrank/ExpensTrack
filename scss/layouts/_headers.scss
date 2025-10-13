@@ -1,0 +1,31 @@
+@use "../abstracts/variables/variables" as *;
+@use "../abstracts/mixin/mixins" as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: $white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+  h1 {
+    font-size: 24px;
+    color: $text-color;
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+.header-subtitle {
+  margin-top: 5px;
+  font-size: 14px;
+  color: $text-lighter;
+  font-weight: normal;
+}

@@ -1,0 +1,73 @@
+@use "../abstracts/variables/variables" as *;
+@use "../abstracts/mixin/mixins" as *;
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include transition;
+
+  &-primary {
+    @include gradient-bg;
+    color: $white;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba($primary-color, 0.4);
+    }
+  }
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: $white;
+
+  &:hover {
+    background: #5a6268;
+  }
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: $white;
+
+  &:hover {
+    background: #c82333;
+  }
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 14px;
+  width: auto;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 10px 20px;
+  text-align: center;
+  background: #f8f9fa;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: $text-light;
+  text-decoration: none;
+  font-weight: 500;
+  @include transition;
+
+  &:hover {
+    background: #e9ecef;
+  }
+
+  &.active {
+    @include gradient-bg;
+    color: $white;
+    border-color: transparent;
+  }
+}

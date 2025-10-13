@@ -1,0 +1,9 @@
+@use "../variables/variables" as *;
+
+@mixin gradient-bg {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+}
+
+@mixin transition($property: all, $duration: 0.3s) {
+  transition: $property $duration;
+}

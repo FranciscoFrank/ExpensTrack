@@ -1,0 +1,18 @@
+@use "../abstracts/variables/variables" as *;
+
+.auth-link {
+  text-align: center;
+  margin-top: 20px;
+  color: $text-lighter;
+  font-size: 14px;
+
+  a {
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

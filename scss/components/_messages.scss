@@ -1,0 +1,20 @@
+@use "../abstracts/variables/variables" as *;
+
+.alert {
+  padding: 12px 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  font-size: 14px;
+
+  &-error {
+    background-color: #fee;
+    color: $error-color;
+    border-left: 4px solid $error-color;
+  }
+
+  &-success {
+    background-color: #efe;
+    color: $success-color;
+    border-left: 4px solid $success-color;
+  }
+}

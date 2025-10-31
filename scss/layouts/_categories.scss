@@ -1,0 +1,82 @@
+@use "../abstracts/variables/variables" as *;
+@use "../abstracts/mixin/mixins" as *;
+
+// Categories management page
+.category-preview {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.category-table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.category-row {
+  justify-content: space-between;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  @include transition;
+
+  &:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+}
+
+.color-picker-wrapper {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.color-picker {
+  width: 60px;
+  height: 40px;
+  border: 2px solid $border-color;
+  border-radius: 5px;
+  cursor: pointer;
+  @include transition(border-color);
+
+  &:hover {
+    border-color: $primary-color;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+}
+
+.category-actions {
+  display: flex;
+  gap: 10px;
+
+  form {
+    display: inline;
+  }
+
+  @media (max-width: 768px) {
+    justify-content: flex-start;
+  }
+}

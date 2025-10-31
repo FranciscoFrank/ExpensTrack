@@ -1,7 +1,7 @@
 <?php
 // register.php - Реєстрація нового користувача
-session_start();
-require_once '../database/config.php';
+require_once __DIR__ . '/../init.php';
+require_once __DIR__ . '/../database/config.php';
 
 if (isset($_SESSION['user_id'])) {
     header('Location: ../../index.php');
@@ -12,21 +12,27 @@ $error = '';
 $success = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $confirm_password = $_POST['confirm_password'] ?? '';
+    // Validate CSRF token
+    if (!isset($_POST['csrf_token']) || !validateCSRFToken($_POST['csrf_token'])) {
+        $error = 'Невірний CSRF токен. Спробуйте ще раз.';
+    } else {
+        $username = trim($_POST['username'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $confirm_password = $_POST['confirm_password'] ?? '';
 
-    if (empty($username) || empty($email) || empty($password) || empty($confirm_password)) {
-        $error = 'Всі поля обов\'язкові для заповнення';
-    } elseif (strlen($username) < 3) {
-        $error = 'Ім\'я користувача має бути мінімум 3 символи';
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = 'Невірний формат email';
-    } elseif (strlen($password) < 6) {
-        $error = 'Пароль має бути мінімум 6 символів';
-    } elseif ($password !== $confirm_password) {
-        $error = 'Паролі не співпадають';
+        if (empty($username) || empty($email) || empty($password) || empty($confirm_password)) {
+            $error = 'Всі поля обов\'язкові для заповнення';
+        } elseif (strlen($username) < 3) {
+            $error = 'Ім\'я користувача має бути мінімум 3 символи';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = 'Невірний формат email';
+        } elseif (strlen($password) < 8) {
+            $error = 'Пароль має бути мінімум 8 символів';
+        } elseif (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/', $password)) {
+            $error = 'Пароль має містити мінімум одну велику літеру, одну малу літеру та одну цифру';
+        } elseif ($password !== $confirm_password) {
+            $error = 'Паролі не співпадають';
     } else {
         try {
             $pdo = getDBConnection();
@@ -44,13 +50,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $success = 'Реєстрація успішна! Тепер ви можете увійти.';
 
+                // Regenerate session ID for new user
+                session_regenerate_id(true);
+
                 $_SESSION['user_id'] = $pdo->lastInsertId();
                 $_SESSION['username'] = $username;
-                header('Location: index.php');
+
+                // Regenerate CSRF token
+                unset($_SESSION['csrf_token']);
+
+                header('Location: ../../index.php');
                 exit();
             }
         } catch (PDOException $e) {
-            $error = 'Помилка реєстрації: ' . $e->getMessage();
+            error_log("Registration error: " . $e->getMessage());
+            $error = 'Помилка реєстрації. Спробуйте пізніше.';
+        }
         }
     }
 }
@@ -77,6 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="register.php">
+            <?= getCSRFField() ?>
+
             <div class="form-group">
                 <label for="username">Ім'я користувача:</label>
                 <input type="text" id="username" name="username"
@@ -94,13 +111,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="form-group">
                 <label for="password">Пароль:</label>
                 <input type="password" id="password" name="password"
-                       required minlength="6" maxlength="255">
+                       required minlength="8" maxlength="255"
+                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$"
+                       title="Пароль має містити мінімум одну велику літеру, одну малу літеру та одну цифру">
+                <small>Мінімум 8 символів, одна велика літера, одна мала літера та одна цифра</small>
             </div>
 
             <div class="form-group">
                 <label for="confirm_password">Підтвердіть пароль:</label>
                 <input type="password" id="confirm_password" name="confirm_password"
-                       required minlength="6" maxlength="255">
+                       required minlength="8" maxlength="255">
             </div>
 
             <button type="submit" class="btn btn-primary">Зареєструватися</button>

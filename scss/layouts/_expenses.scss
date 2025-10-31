@@ -3,7 +3,7 @@
 
 .content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 0.65fr 1fr;
   gap: 30px;
 
   @media (max-width: 768px) {
@@ -74,7 +74,7 @@
 
 .expense-item {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto auto;
   align-items: center;
   gap: 15px;
   padding: 15px;
@@ -125,4 +125,307 @@
 .expense-actions {
   display: flex;
   gap: 8px;
+}
+
+.expense-edit,
+.expense-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Filters section
+.filters-section {
+  background: $white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.filters-form {
+  margin-bottom: 20px;
+
+  .form-group {
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: $text-light;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid $border-color;
+      border-radius: 5px;
+      font-size: 14px;
+      font-family: inherit;
+      @include transition(border-color);
+
+      &:focus {
+        outline: none;
+        border-color: $primary-color;
+      }
+    }
+
+    select {
+      cursor: pointer;
+      background-color: white;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 20px;
+      padding-right: 40px;
+    }
+
+    small {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: $text-lighter;
+    }
+  }
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 15px;
+  align-items: end;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-actions-inline {
+  display: flex;
+  gap: 10px;
+  align-items: anchor-center;
+  height: 100%;
+
+  @media (max-width: 1024px) {
+    grid-column: 1 / -1;
+  }
+}
+
+.export-section {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+
+// Stats summary
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.stat-item {
+  background: $white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .stat-label {
+    font-size: 14px;
+    color: $text-light;
+  }
+
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: $primary-color;
+  }
+}
+
+// Expenses table
+.all-expenses-section {
+  background: $white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.expenses-table {
+  overflow-x: auto;
+  margin-bottom: 20px;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      background: #f8f9fa;
+
+      th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        color: $text-color;
+        border-bottom: 2px solid #e0e0e0;
+        white-space: nowrap;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid #f0f0f0;
+        @include transition;
+
+        &:hover {
+          background: #fafafa;
+        }
+      }
+
+      td {
+        padding: 15px;
+        color: $text-color;
+
+        &.amount-cell {
+          font-weight: 600;
+          color: $primary-color;
+          white-space: nowrap;
+        }
+
+        &.actions-cell {
+          display: flex;
+          white-space: nowrap;
+
+          .btn {
+            margin-right: 5px;
+
+            &:last-child {
+              margin-right: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    table {
+      thead {
+        display: none;
+      }
+
+      tbody {
+        tr {
+          display: block;
+          margin-bottom: 15px;
+          border: 1px solid #e0e0e0;
+          border-radius: 8px;
+          padding: 15px;
+
+          &:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          }
+        }
+
+        td {
+          display: block;
+          text-align: left;
+          padding: 8px 0;
+          border-bottom: none;
+
+          &::before {
+            content: attr(data-label);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            color: $text-light;
+            font-size: 12px;
+            text-transform: uppercase;
+          }
+
+          &.actions-cell {
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+          }
+        }
+      }
+    }
+  }
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  color: white;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 500;
+  // background color set inline from database
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.pagination-btn {
+  padding: 10px 20px;
+  background: $primary-color;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  @include transition;
+
+  &:hover {
+    background: darken($primary-color, 10%);
+  }
+
+  i {
+    font-size: 12px;
+  }
+}
+
+.pagination-info {
+  font-size: 14px;
+  color: $text-light;
+  font-weight: 500;
+}
+
+.expense-details {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+
+  h3 {
+    font-size: 18px;
+    color: $text-color;
+    margin-bottom: 15px;
+  }
+
+  p {
+    margin: 8px 0;
+    color: $text-light;
+    font-size: 14px;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
 }

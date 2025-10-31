@@ -5,16 +5,11 @@ const postcss = require('gulp-postcss');
 const sourcemaps = require('gulp-sourcemaps');
 const cleanCSS = require('gulp-clean-css');
 const rename = require('gulp-rename');
-const del = require('del');
 
 const paths = {
     scss: 'scss/*.scss',
     dest: 'css'
 };
-
-gulp.task('clean', function() {
-    return del(['css/**/*']);
-});
 
 gulp.task('styles', function() {
     return gulp.src(paths.scss)
@@ -31,6 +26,6 @@ gulp.task('watch', function() {
     gulp.watch(paths.scss, gulp.series('styles'));
 });
 
-gulp.task('build', gulp.series('clean', 'styles'));
+gulp.task('build', gulp.series('styles'));
 
 gulp.task('default', gulp.series('styles', 'watch'));

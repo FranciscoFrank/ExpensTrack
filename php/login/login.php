@@ -1,9 +1,9 @@
 <?php
 // login.php - Авторизація користувача
-session_start();
-require_once '../database/config.php';
+require_once __DIR__ . '/../init.php';
+require_once __DIR__ . '/../database/config.php';
 
-if (isset($_SESSION['user_id '])) {
+if (isset($_SESSION['user_id'])) {
     header('Location: ../../index.php');
     exit();
 }
@@ -11,12 +11,16 @@ if (isset($_SESSION['user_id '])) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    if (empty($username) || empty($password)) {
-        $error = 'Введіть ім\'я користувача та пароль';
+    // Validate CSRF token
+    if (!isset($_POST['csrf_token']) || !validateCSRFToken($_POST['csrf_token'])) {
+        $error = 'Невірний CSRF токен. Спробуйте ще раз.';
     } else {
+        $username = trim($_POST['username'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        if (empty($username) || empty($password)) {
+            $error = 'Введіть ім\'я користувача та пароль';
+        } else {
         try {
             $pdo = getDBConnection();
 
@@ -25,8 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user = $stmt->fetch();
 
             if ($user && password_verify($password, $user['password'])) {
+                // Regenerate session ID to prevent session fixation
+                session_regenerate_id(true);
+
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
+
+                // Regenerate CSRF token after login
+                unset($_SESSION['csrf_token']);
 
                 header('Location: ../../index.php');
                 exit();
@@ -34,7 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = 'Невірне ім\'я користувача або пароль';
             }
         } catch (PDOException $e) {
-            $error = 'Помилка авторизації: ' . $e->getMessage();
+            error_log("Login error: " . $e->getMessage());
+            $error = 'Помилка авторизації. Спробуйте пізніше.';
+        }
         }
     }
 }
@@ -57,6 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="login.php">
+            <?= getCSRFField() ?>
+
             <div class="form-group">
                 <label for="username">Ім'я користувача або Email:</label>
                 <input type="text" id="username" name="username"

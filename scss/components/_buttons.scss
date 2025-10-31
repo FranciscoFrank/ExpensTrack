@@ -43,6 +43,15 @@
   }
 }
 
+.btn-success {
+  background: #28a745;
+  color: $white;
+
+  &:hover {
+    background: #218838;
+  }
+}
+
 .btn-small {
   padding: 6px 12px;
   font-size: 14px;

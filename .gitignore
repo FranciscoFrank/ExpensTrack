@@ -3,8 +3,11 @@
 /.github
 /.git
 
+# Remove environment files.
+.env
+
 # Remove Node.js files.
 node_modules/
 
 # Remove sensitive files.
-.htaccess
+.htaccess.env

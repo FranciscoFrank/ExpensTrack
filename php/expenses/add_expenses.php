@@ -1,38 +1,35 @@
 <?php
-// php/expenses/add_expense.php - Додавання нової витрати
-session_start();
-require_once '../database/config.php';
+// php/expenses/add_expense.php - Add new expense
+require_once __DIR__ . '/../init.php';
+require_once __DIR__ . '/../database/config.php';
+require_once __DIR__ . '/../helpers/categories.php';
 
 checkAuth();
 
 $error = '';
 $success = '';
 
-$categories = [
-    'Їжа',
-    'Транспорт',
-    'Комунальні',
-    'Розваги',
-    'Одяг',
-    'Здоров\'я',
-    'Освіта',
-    'Інше'
-];
+// Get categories from database
+$categories = getCategoryNames();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $amount = floatval($_POST['amount'] ?? 0);
-    $category = trim($_POST['category'] ?? '');
-    $description = trim($_POST['description'] ?? '');
-    $expense_date = $_POST['expense_date'] ?? '';
-    $user_id = getCurrentUserId();
-
-    if ($amount <= 0) {
-        $error = 'Сума повинна бути більше 0';
-    } elseif (empty($category)) {
-        $error = 'Оберіть категорію';
-    } elseif (empty($expense_date)) {
-        $error = 'Оберіть дату витрати';
+    // Validate CSRF token
+    if (!isset($_POST['csrf_token']) || !validateCSRFToken($_POST['csrf_token'])) {
+        $error = 'Invalid CSRF token. Please try again.';
     } else {
+        $amount = floatval($_POST['amount'] ?? 0);
+        $category = trim($_POST['category'] ?? '');
+        $description = trim($_POST['description'] ?? '');
+        $expense_date = $_POST['expense_date'] ?? '';
+        $user_id = getCurrentUserId();
+
+        if ($amount <= 0) {
+            $error = 'Amount must be greater than 0';
+        } elseif (empty($category)) {
+            $error = 'Select a category';
+        } elseif (empty($expense_date)) {
+            $error = 'Select expense date';
+        } else {
         try {
             $pdo = getDBConnection();
 
@@ -42,12 +39,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ");
             $stmt->execute([$user_id, $amount, $category, $description, $expense_date]);
 
-            $success = 'Витрату успішно додано!';
+            $success = 'Expense successfully added!';
 
             $_POST = [];
 
         } catch (PDOException $e) {
-            $error = 'Помилка додавання витрати: ' . $e->getMessage();
+            error_log("Add expense error: " . $e->getMessage());
+            $error = 'Error adding expense. Please try later.';
+        }
         }
     }
 }
@@ -70,20 +69,22 @@ try {
 }
 ?>
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Додати витрату - Трекер витрат</title>
+    <title>Add Expense - Expense Tracker</title>
     <link rel="stylesheet" href="../../css/styles.min.css">
 </head>
 <body>
 <div class="container">
     <header class="header">
-        <h1>Додати витрату</h1>
+        <h1>Add Expense</h1>
         <nav>
-            <a href="../../index.php" class="btn btn-secondary">Головна</a>
-            <a href="../login/logout.php" class="btn btn-danger">Вийти</a>
+            <a href="../../index.php" class="btn btn-secondary">Home</a>
+            <a href="../categories/manage_categories.php" class="btn btn-secondary">Categories</a>
+            <a href="../expenses/all_expenses.php" class="btn btn-primary">All Expenses</a>
+            <a href="../login/logout.php" class="btn btn-danger">Logout</a>
         </nav>
     </header>
 
@@ -98,8 +99,10 @@ try {
             <?php endif; ?>
 
             <form method="POST" action="add_expenses.php" class="expense-form">
+                <?= getCSRFField() ?>
+
                 <div class="form-group">
-                    <label for="amount">Сума (₴):</label>
+                    <label for="amount">Amount (₴):</label>
                     <input type="number" id="amount" name="amount"
                            step="0.01" min="0.01"
                            value="<?= htmlspecialchars($_POST['amount'] ?? '') ?>"
@@ -107,9 +110,9 @@ try {
                 </div>
 
                 <div class="form-group">
-                    <label for="category">Категорія:</label>
+                    <label for="category">Category:</label>
                     <select id="category" name="category" required>
-                        <option value="">Оберіть категорію</option>
+                        <option value="">Select category</option>
                         <?php foreach ($categories as $cat): ?>
                             <option value="<?= htmlspecialchars($cat) ?>"
                                 <?= (isset($_POST['category']) && $_POST['category'] === $cat) ? 'selected' : '' ?>>
@@ -120,7 +123,7 @@ try {
                 </div>
 
                 <div class="form-group">
-                    <label for="expense_date">Дата:</label>
+                    <label for="expense_date">Date:</label>
                     <input type="date" id="expense_date" name="expense_date"
                            value="<?= htmlspecialchars($_POST['expense_date'] ?? date('Y-m-d')) ?>"
                            max="<?= date('Y-m-d') ?>"
@@ -128,18 +131,18 @@ try {
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Опис (необов'язково):</label>
+                    <label for="description">Description (optional):</label>
                     <textarea id="description" name="description"
                               rows="3" maxlength="500"><?= htmlspecialchars($_POST['description'] ?? '') ?></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Додати витрату</button>
+                <button type="submit" class="btn btn-primary">Add Expense</button>
             </form>
         </div>
 
         <?php if (!empty($recent_expenses)): ?>
             <div class="recent-expenses">
-                <h2>Останні витрати</h2>
+                <h2>Recent Expenses</h2>
                 <div class="expenses-list">
                     <?php foreach ($recent_expenses as $expense): ?>
                         <div class="expense-item">
@@ -158,7 +161,7 @@ try {
                             <div class="expense-actions">
                                 <a href="delete_expenses.php?id=<?= $expense['id'] ?>"
                                    class="btn btn-small btn-danger"
-                                   onclick="return confirm('Видалити цю витрату?')">Видалити</a>
+                                   onclick="return confirm('Delete this expense?')">Delete</a>
                             </div>
                         </div>
                     <?php endforeach; ?>

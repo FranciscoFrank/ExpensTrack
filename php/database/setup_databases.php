@@ -1,6 +1,6 @@
 <?php
 
-if ($_SERVER['REMOTE_ADDR'] !== '127.0.0.1' && $_SERVER['REMOTE_ADDR'] !== '::1') {
+if ($_SERVER['REMOTE_ADDR'] !== '127.0.0.1' && $_SERVER['REMOTE_ADDR'] !== '::1' && $_SERVER['REMOTE_ADDR'] !== '172.17.176.1') {
     die('Access denied');
 }
 
@@ -42,6 +42,20 @@ try {
     echo "✓ Таблиця 'users' створена<br>";
 
     $pdo->exec("
+        CREATE TABLE IF NOT EXISTS categories (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(50) UNIQUE NOT NULL,
+            color VARCHAR(7) NOT NULL,
+            icon VARCHAR(50) DEFAULT NULL,
+            sort_order INT DEFAULT 0,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            INDEX idx_name (name),
+            INDEX idx_sort_order (sort_order)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    ");
+    echo "✓ Таблиця 'categories' створена<br>";
+
+    $pdo->exec("
         CREATE TABLE IF NOT EXISTS expenses (
             id INT AUTO_INCREMENT PRIMARY KEY,
             user_id INT NOT NULL,
@@ -57,6 +71,29 @@ try {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
     echo "✓ Таблиця 'expenses' створена<br>";
+
+    // Insert default categories with colors
+    $defaultCategories = [
+        ['Їжа', '#667eea', 'utensils', 1],
+        ['Транспорт', '#764ba2', 'car', 2],
+        ['Комунальні', '#f093fb', 'house', 3],
+        ['Розваги', '#4facfe', 'gamepad', 4],
+        ['Одяг', '#43e97b', 'shirt', 5],
+        ['Здоров\'я', '#fa709a', 'heart-pulse', 6],
+        ['Освіта', '#fee140', 'book', 7],
+        ['Інше', '#30cfd0', 'ellipsis', 8]
+    ];
+
+    $stmt = $pdo->prepare("
+        INSERT IGNORE INTO categories (name, color, icon, sort_order)
+        VALUES (?, ?, ?, ?)
+    ");
+
+    foreach ($defaultCategories as $category) {
+        $stmt->execute($category);
+    }
+
+    echo "✓ Стандартні категорії додані<br>";
 
     file_put_contents(__DIR__ . '/.db_installed', date('Y-m-d H:i:s'));
 

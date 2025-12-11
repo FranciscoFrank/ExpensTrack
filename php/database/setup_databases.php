@@ -1,10 +1,5 @@
 <?php
-
-if ($_SERVER['REMOTE_ADDR'] !== '127.0.0.1' && $_SERVER['REMOTE_ADDR'] !== '::1' && $_SERVER['REMOTE_ADDR'] !== '172.17.176.1') {
-    die('Access denied');
-}
-
-    define('SETUP_KEY', 'mY_s3cR3t_K3y_x9z2024!');
+define('SETUP_KEY', 'mY_s3cR3t_K3y_x9z2024!');
 
 if (!isset($_GET['key']) || $_GET['key'] !== SETUP_KEY) {
     die('Invalid setup key');
@@ -74,14 +69,14 @@ try {
 
     // Insert default categories with colors
     $defaultCategories = [
-        ['Їжа', '#667eea', 'utensils', 1],
-        ['Транспорт', '#764ba2', 'car', 2],
-        ['Комунальні', '#f093fb', 'house', 3],
-        ['Розваги', '#4facfe', 'gamepad', 4],
-        ['Одяг', '#43e97b', 'shirt', 5],
-        ['Здоров\'я', '#fa709a', 'heart-pulse', 6],
-        ['Освіта', '#fee140', 'book', 7],
-        ['Інше', '#30cfd0', 'ellipsis', 8]
+        ['Food', '#667eea', 'utensils', 1],
+        ['Transport', '#764ba2', 'car', 2],
+        ['Utilities', '#f093fb', 'house', 3],
+        ['Entertainment', '#4facfe', 'gamepad', 4],
+        ['Clothing', '#43e97b', 'shirt', 5],
+        ['Health', '#fa709a', 'heart-pulse', 6],
+        ['Education', '#fee140', 'book', 7],
+        ['Other', '#30cfd0', 'ellipsis', 8]
     ];
 
     $stmt = $pdo->prepare("

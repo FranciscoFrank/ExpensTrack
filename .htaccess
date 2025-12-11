@@ -1,0 +1,11 @@
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files ".db_installed">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+

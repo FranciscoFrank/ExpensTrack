@@ -26,15 +26,15 @@ if ($expense_id > 0) {
         $expense = $stmt->fetch();
 
         if (!$expense) {
-            header('Location: ../../index.php?error=notfound');
+            header('Location: /?error=notfound');
             exit();
         }
     } catch (PDOException $e) {
-        header('Location: ../../index.php?error=db');
+        header('Location: /?error=db');
         exit();
     }
 } else {
-    header('Location: ../../index.php');
+    header('Location: /');
     exit();
 }
 
@@ -94,11 +94,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <header class="header">
         <h1>Edit Expense</h1>
         <nav>
-            <a href="../../index.php" class="btn btn-secondary">Home</a>
-            <a href="../categories/manage_categories.php" class="btn btn-secondary">Categories</a>
-            <a href="all_expenses.php" class="btn btn-primary">All Expenses</a>
-            <a href="add_expenses.php" class="btn btn-primary">Add Expense</a>
-            <a href="../login/logout.php" class="btn btn-danger">Logout</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+            <a href="/categories" class="btn btn-secondary">Categories</a>
+            <a href="/expenses" class="btn btn-primary">All Expenses</a>
+            <a href="/expenses/add" class="btn btn-primary">Add Expense</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
         </nav>
     </header>
 
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
             <?php endif; ?>
 
-            <form method="POST" action="edit_expenses.php?id=<?= $expense_id ?>" class="expense-form">
+            <form method="POST" action="/expenses/edit?id=<?= $expense_id ?>" class="expense-form">
                 <?= getCSRFField() ?>
 
                 <div class="form-group">
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="form-actions">
                     <button type="submit" class="btn btn-primary">Save Changes</button>
-                    <a href="../../index.php" class="btn btn-secondary">Cancel</a>
+                    <a href="/" class="btn btn-secondary">Cancel</a>
                 </div>
             </form>
         </div>

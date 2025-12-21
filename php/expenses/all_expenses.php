@@ -113,16 +113,16 @@ try {
             <p class="header-subtitle">Hello, <?= htmlspecialchars($username) ?>!</p>
         </div>
         <nav>
-            <a href="../../index.php" class="btn btn-secondary">Home</a>
-            <a href="../categories/manage_categories.php" class="btn btn-secondary">Categories</a>
-            <a href="add_expenses.php" class="btn btn-primary">Add Expense</a>
-            <a href="../login/logout.php" class="btn btn-danger">Logout</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+            <a href="/categories" class="btn btn-secondary">Categories</a>
+            <a href="/expenses/add" class="btn btn-primary">Add Expense</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
         </nav>
     </header>
 
     <!-- Filters and search -->
     <div class="filters-section">
-        <form method="GET" action="all_expenses.php" class="filters-form">
+        <form method="GET" action="/expenses" class="filters-form">
             <div class="filters-row">
                 <div class="form-group">
                     <label for="search">Search:</label>
@@ -231,12 +231,12 @@ try {
                                     <?= number_format($expense['amount'], 2) ?> ₴
                                 </td>
                                 <td data-label="Actions" class="actions-cell">
-                                    <a href="edit_expenses.php?id=<?= $expense['id'] ?>"
+                                    <a href="/expenses/edit?id=<?= $expense['id'] ?>"
                                        class="btn btn-small btn-secondary"
                                        title="Edit">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </a>
-                                    <form method="POST" action="delete_expenses.php" style="display: inline;">
+                                    <form method="POST" action="/expenses/delete" style="display: inline;">
                                         <?= getCSRFField() ?>
                                         <input type="hidden" name="id" value="<?= $expense['id'] ?>">
                                         <input type="hidden" name="redirect" value="all_expenses.php">
@@ -284,7 +284,7 @@ try {
     <?php else: ?>
         <div class="empty-state">
             <p>No expenses found</p>
-            <a href="add_expenses.php" class="btn btn-primary">Add Expense</a>
+            <a href="/expenses/add" class="btn btn-primary">Add Expense</a>
         </div>
     <?php endif; ?>
 </div>

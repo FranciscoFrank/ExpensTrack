@@ -7,14 +7,14 @@ checkAuth();
 
 // Only accept POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ../../index.php');
+    header('Location: /');
     exit();
 }
 
 // Validate CSRF token
 if (!isset($_POST['csrf_token']) || !validateCSRFToken($_POST['csrf_token'])) {
     $_SESSION['error'] = 'Invalid CSRF token';
-    header('Location: ../../index.php');
+    header('Location: /');
     exit();
 }
 
@@ -22,10 +22,10 @@ $expense_id = intval($_POST['id'] ?? 0);
 $user_id = getCurrentUserId();
 
 // Safe redirect URL validation
-$allowed_redirects = ['../../index.php', 'add_expenses.php', 'all_expenses.php'];
-$redirect = $_POST['redirect'] ?? '../../index.php';
+$allowed_redirects = ['/', '/expenses/add', '/expenses'];
+$redirect = $_POST['redirect'] ?? '/';
 if (!in_array($redirect, $allowed_redirects)) {
-    $redirect = '../../index.php';
+    $redirect = '/';
 }
 
 if ($expense_id > 0) {
@@ -55,7 +55,7 @@ if ($expense_id > 0) {
         exit();
     }
 } else {
-    header('Location: ../../index.php');
+    header('Location: /');
     exit();
 }
 ?>

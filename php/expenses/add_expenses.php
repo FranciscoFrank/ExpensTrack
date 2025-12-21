@@ -81,10 +81,10 @@ try {
     <header class="header">
         <h1>Add Expense</h1>
         <nav>
-            <a href="../../index.php" class="btn btn-secondary">Home</a>
-            <a href="../categories/manage_categories.php" class="btn btn-secondary">Categories</a>
-            <a href="../expenses/all_expenses.php" class="btn btn-primary">All Expenses</a>
-            <a href="../login/logout.php" class="btn btn-danger">Logout</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+            <a href="/categories" class="btn btn-secondary">Categories</a>
+            <a href="/expenses" class="btn btn-primary">All Expenses</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
         </nav>
     </header>
 
@@ -98,7 +98,7 @@ try {
                 <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
             <?php endif; ?>
 
-            <form method="POST" action="add_expenses.php" class="expense-form">
+            <form method="POST" action="/expenses/add" class="expense-form">
                 <?= getCSRFField() ?>
 
                 <div class="form-group">
@@ -159,7 +159,7 @@ try {
                                 <?= number_format($expense['amount'], 2) ?> ₴
                             </div>
                             <div class="expense-actions">
-                                <a href="delete_expenses.php?id=<?= $expense['id'] ?>"
+                                <a href="/expenses/delete?id=<?= $expense['id'] ?>"
                                    class="btn btn-small btn-danger"
                                    onclick="return confirm('Delete this expense?')">Delete</a>
                             </div>

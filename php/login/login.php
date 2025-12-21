@@ -4,7 +4,7 @@ require_once __DIR__ . '/../init.php';
 require_once __DIR__ . '/../database/config.php';
 
 if (isset($_SESSION['user_id'])) {
-    header('Location: ../../index.php');
+    header('Location: /');
     exit();
 }
 
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Regenerate CSRF token after login
                 unset($_SESSION['csrf_token']);
 
-                header('Location: ../../index.php');
+                header('Location: /');
                 exit();
             } else {
                 $error = 'Невірне ім\'я користувача або пароль';
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
 
-        <form method="POST" action="login.php">
+        <form method="POST" action="/login">
             <?= getCSRFField() ?>
 
             <div class="form-group">
@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <p class="auth-link">
-            Немає акаунту? <a href="../register/register.php">Зареєструватися</a>
+            Немає акаунту? <a href="/register">Зареєструватися</a>
         </p>
     </div>
 </div>

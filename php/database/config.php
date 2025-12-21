@@ -33,7 +33,7 @@ function getDBConnection() {
 
 function checkAuth() {
     if (!isset($_SESSION['user_id'])) {
-        header('Location: /php/login/login.php');
+        header('Location: /login');
         exit();
     }
 }
@@ -55,7 +55,7 @@ function logout() {
     }
 
     session_destroy();
-    header('Location: /php/login/login.php');
+    header('Location: /login');
     exit();
 }
 

@@ -79,10 +79,10 @@ $username = $_SESSION['username'] ?? 'User';
             <p class="header-subtitle">Hello, <?= htmlspecialchars($username) ?>!</p>
         </div>
         <nav>
-            <a href="../../index.php" class="btn btn-secondary">Home</a>
-            <a href="../expenses/all_expenses.php" class="btn btn-primary">All Expenses</a>
-            <a href="../expenses/add_expenses.php" class="btn btn-primary">Add Expense</a>
-            <a href="../login/logout.php" class="btn btn-danger">Logout</a>
+            <a href="/" class="btn btn-secondary">Home</a>
+            <a href="/expenses" class="btn btn-primary">All Expenses</a>
+            <a href="/expenses/add" class="btn btn-primary">Add Expense</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
         </nav>
     </header>
 

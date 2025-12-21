@@ -4,7 +4,7 @@ require_once __DIR__ . '/../init.php';
 require_once __DIR__ . '/../database/config.php';
 
 if (isset($_SESSION['user_id'])) {
-    header('Location: ../../index.php');
+    header('Location: /');
     exit();
 }
 
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Regenerate CSRF token
                 unset($_SESSION['csrf_token']);
 
-                header('Location: ../../index.php');
+                header('Location: /');
                 exit();
             }
         } catch (PDOException $e) {
@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
         <?php endif; ?>
 
-        <form method="POST" action="register.php">
+        <form method="POST" action="/register">
             <?= getCSRFField() ?>
 
             <div class="form-group">
@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <p class="auth-link">
-            Вже є акаунт? <a href="../login/login.php">Увійти</a>
+            Вже є акаунт? <a href="/login">Увійти</a>
         </p>
     </div>
 </div>

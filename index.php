@@ -117,10 +117,10 @@ $period_names = [
             <p class="header-subtitle">Hello, <?= htmlspecialchars($username) ?>!</p>
         </div>
         <nav>
-            <a href="php/categories/manage_categories.php" class="btn btn-secondary">Categories</a>
-            <a href="php/expenses/all_expenses.php" class="btn btn-primary">All Expenses</a>
-            <a href="php/expenses/add_expenses.php" class="btn btn-primary">Add Expense</a>
-            <a href="php/login/logout.php" class="btn btn-danger">Logout</a>
+            <a href="/categories" class="btn btn-secondary">Categories</a>
+            <a href="/expenses" class="btn btn-primary">All Expenses</a>
+            <a href="/expenses/add" class="btn btn-primary">Add Expense</a>
+            <a href="/logout" class="btn btn-danger">Logout</a>
         </nav>
     </header>
 
@@ -162,7 +162,7 @@ $period_names = [
             <?php else: ?>
                 <div class="empty-state">
                     <p>No expenses for the selected period</p>
-                    <a href="php/expenses/add_expenses.php" class="btn btn-primary">Add first expense</a>
+                    <a href="/expenses/add" class="btn btn-primary">Add first expense</a>
                 </div>
             <?php endif; ?>
         </div>
@@ -209,13 +209,13 @@ $period_names = [
                             <?= number_format($expense['amount'], 2) ?> ₴
                         </div>
                         <div class="expense-edit">
-                            <a href="./php/expenses/edit_expenses.php?id=<?= $expense['id'] ?>" 
+                            <a href="/expenses/edit?id=<?= $expense['id'] ?>" 
                                 class="btn btn-small btn-secondary">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </a>
                         </div>
                         <div class="expense-delete">
-                            <form method="POST" action="./php/expenses/delete_expenses.php" style="display: inline;">
+                            <form method="POST" action="./php/expenses/expenses/delete.php" style="display: inline;">
                                 <?= getCSRFField() ?>
                                 <input type="hidden" name="id" value="<?= $expense['id'] ?>">
                                 <input type="hidden" name="redirect" value="../../index.php">

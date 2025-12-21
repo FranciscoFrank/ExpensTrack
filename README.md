@@ -13,15 +13,32 @@ The structure of this project is presented below:
 ├── css
 │   ├── styles.min.css
 │   └── styles.min.css.map
-├── gulpfile.js
-├── images
-│   ├── favicon
-│   └── icons
-├── index.php
+│
+├── scss
+│    ├── abstracts
+│    │   ├── mixin
+│    │   │   ├── _media-query.scss
+│    │   │   └── _mixins.scss
+│    │   └── variables
+│    │       └── _variables.scss
+│    ├── base
+│    │   └── _reset.scss
+│    ├── components
+│    │   ├── _buttons.scss
+│    │   ├── _containers.scss
+│    │   ├── _forms.scss
+│    │   ├── _links.scss
+│    │   └── _messages.scss
+│    ├── layouts
+│    │   ├── _categories.scss
+│    │   ├── _expenses.scss
+│    │   ├── _headers.scss
+│    │   └── _homepage.scss
+│    └── styles.scss
+│
 ├── js
 │   └── chart.js
-├── package.json
-├── package-lock.json
+│
 ├── php
 │   ├── categories
 │   │   └── manage_categories.php
@@ -43,27 +60,12 @@ The structure of this project is presented below:
 │   │   └── logout.php
 │   └── register
 │       └── register.php
-├── README.md
-└── scss
-    ├── abstracts
-    │   ├── mixin
-    │   │   ├── _media-query.scss
-    │   │   └── _mixins.scss
-    │   └── variables
-    │       └── _variables.scss
-    ├── base
-    │   └── _reset.scss
-    ├── components
-    │   ├── _buttons.scss
-    │   ├── _containers.scss
-    │   ├── _forms.scss
-    │   ├── _links.scss
-    │   └── _messages.scss
-    ├── layouts
-    │   ├── _categories.scss
-    │   ├── _expenses.scss
-    │   ├── _headers.scss
-    │   └── _homepage.scss
-    └── styles.scss
+│
+├── index.php
+│
+├── gulpfile.js
+├── package.json
+└── package-lock.json
+ 
 
 ```

@@ -7,5 +7,37 @@
     Order Allow,Deny
     Deny from all
 </Files>
+    
+RewriteEngine On
 
+# -----------------------------
+# 1. Головна сторінка
+# -----------------------------
+RewriteRule ^$ index.php [L]
 
+# -----------------------------
+# 2. Авторизація
+# -----------------------------
+RewriteRule ^login/?$ php/login/login.php [L]
+RewriteRule ^register/?$ php/register/register.php [L]
+RewriteRule ^logout/?$ php/login/logout.php [L]
+
+# -----------------------------
+# 3. Категорії
+# -----------------------------
+RewriteRule ^categories/?$ php/categories/manage_categories.php [L]
+
+# -----------------------------
+# 4. Витрати
+# -----------------------------
+RewriteRule ^expenses/?$ php/expenses/all_expenses.php [L]
+RewriteRule ^expenses/add/?$ php/expenses/add_expenses.php [L]
+RewriteRule ^expenses/delete/?$ php/expenses/delete_expenses.php [L]
+RewriteRule ^expenses/edit/?$ php/expenses/edit_expenses.php [L]
+
+# -----------------------------
+# 5. Захист від ламання CSS/JS/IMG
+# -----------------------------
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]

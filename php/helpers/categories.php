@@ -164,14 +164,14 @@ function deleteCategory($id) {
  */
 function getDefaultCategories() {
     return [
-        ['id' => 1, 'name' => 'Їжа', 'color' => '#667eea', 'icon' => 'utensils', 'sort_order' => 1],
-        ['id' => 2, 'name' => 'Транспорт', 'color' => '#764ba2', 'icon' => 'car', 'sort_order' => 2],
-        ['id' => 3, 'name' => 'Комунальні', 'color' => '#f093fb', 'icon' => 'house', 'sort_order' => 3],
-        ['id' => 4, 'name' => 'Розваги', 'color' => '#4facfe', 'icon' => 'gamepad', 'sort_order' => 4],
-        ['id' => 5, 'name' => 'Одяг', 'color' => '#43e97b', 'icon' => 'shirt', 'sort_order' => 5],
-        ['id' => 6, 'name' => 'Здоров\'я', 'color' => '#fa709a', 'icon' => 'heart-pulse', 'sort_order' => 6],
-        ['id' => 7, 'name' => 'Освіта', 'color' => '#fee140', 'icon' => 'book', 'sort_order' => 7],
-        ['id' => 8, 'name' => 'Інше', 'color' => '#30cfd0', 'icon' => 'ellipsis', 'sort_order' => 8]
+        ['id' => 1, 'name' => 'Food', 'color' => '#667eea', 'icon' => 'utensils', 'sort_order' => 1],
+        ['id' => 2, 'name' => 'Transport', 'color' => '#764ba2', 'icon' => 'car', 'sort_order' => 2],
+        ['id' => 3, 'name' => 'Utilities', 'color' => '#f093fb', 'icon' => 'house', 'sort_order' => 3],
+        ['id' => 4, 'name' => 'Entertainment', 'color' => '#4facfe', 'icon' => 'gamepad', 'sort_order' => 4],
+        ['id' => 5, 'name' => 'Clothing', 'color' => '#43e97b', 'icon' => 'shirt', 'sort_order' => 5],
+        ['id' => 6, 'name' => 'Healthcare', 'color' => '#fa709a', 'icon' => 'heart-pulse', 'sort_order' => 6],
+        ['id' => 7, 'name' => 'Education', 'color' => '#fee140', 'icon' => 'book', 'sort_order' => 7],
+        ['id' => 8, 'name' => 'Other', 'color' => '#30cfd0', 'icon' => 'ellipsis', 'sort_order' => 8]
     ];
 }
 

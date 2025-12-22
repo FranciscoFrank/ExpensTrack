@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../init.php';
-// php/categories/manage_categories.php - Manage categories
+// php/categories//categories - Manage categories
 
 require_once '../database/config.php';
 require_once '../helpers/categories.php';
@@ -99,7 +99,7 @@ $username = $_SESSION['username'] ?? 'User';
                 <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
             <?php endif; ?>
 
-            <form method="POST" action="manage_categories.php" class="expense-form">
+            <form method="POST" action="/categories" class="expense-form">
                 <?= getCSRFField() ?>
                 <input type="hidden" name="action" value="add">
 
@@ -157,7 +157,7 @@ $username = $_SESSION['username'] ?? 'User';
                                 <code><?= htmlspecialchars($category['color']) ?></code>
                             </div>
                             <div class="category-actions">
-                                <form method="POST" action="manage_categories.php" onsubmit="return confirm('Delete this category? All expenses will be moved to \'Інше\'')">
+                                <form method="POST" action="/categories" onsubmit="return confirm('Delete this category? All expenses will be moved to \'Інше\'')">
                                     <?= getCSRFField() ?>
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="<?= $category['id'] ?>">
@@ -184,7 +184,7 @@ document.getElementById('color').addEventListener('input', function() {
 function updateCategoryColor(input) {
     const form = document.createElement('form');
     form.method = 'POST';
-    form.action = 'manage_categories.php';
+    form.action = '/categories';
 
     const fields = {
         csrf_token: '<?= generateCSRFToken() ?>',

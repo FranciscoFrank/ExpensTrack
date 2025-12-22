@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../init.php';
-// php/expenses/export_expenses.php - Експорт витрат в CSV/Excel
+// php/expenses//expenses/export - Експорт витрат в CSV/Excel
 
 require_once '../database/config.php';
 

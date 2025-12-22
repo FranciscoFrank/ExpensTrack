@@ -34,6 +34,7 @@ RewriteRule ^expenses/?$ php/expenses/all_expenses.php [L]
 RewriteRule ^expenses/add/?$ php/expenses/add_expenses.php [L]
 RewriteRule ^expenses/delete/?$ php/expenses/delete_expenses.php [L]
 RewriteRule ^expenses/edit/?$ php/expenses/edit_expenses.php [L]
+RewriteRule ^expenses/export/?$ php/expenses/export_expenses.php [L]
 
 # -----------------------------
 # 5. Захист від ламання CSS/JS/IMG

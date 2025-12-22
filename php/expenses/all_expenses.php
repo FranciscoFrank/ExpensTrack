@@ -165,11 +165,11 @@ try {
 
         <?php if ($total_expenses > 0): ?>
             <div class="export-section">
-                <a href="export_expenses.php?<?= http_build_query($_GET) ?>&format=csv"
+                <a href="/expenses/export?<?= http_build_query($_GET) ?>&format=csv"
                    class="btn btn-success">
                     <i class="fa-solid fa-file-csv"></i> Export CSV
                 </a>
-                <a href="export_expenses.php?<?= http_build_query($_GET) ?>&format=excel"
+                <a href="/expenses/export?<?= http_build_query($_GET) ?>&format=excel"
                    class="btn btn-success">
                     <i class="fa-solid fa-file-excel"></i> Export Excel
                 </a>
